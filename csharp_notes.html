@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C# Programming — Complete Notes (Basic to Advanced)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f6f8fa;
+      --text: #1f2328;
+      --muted: #656d76;
+      --border: #d0d7de;
+      --accent: #0969da;
+      --code-bg: #f6f8fa;
+      --note-bg: #ddf4ff;
+      --note-border: #54aeff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background-color: var(--bg);
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    h1, h2, h3 { line-height: 1.3; margin-top: 2rem; margin-bottom: 0.75rem; font-weight: 600; }
+    h1 { font-size: 2rem; margin-top: 0; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.45rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 1.15rem; }
+    p { margin: 0.75rem 0; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul, ol { padding-left: 1.5rem; margin: 0.75rem 0; }
+    li { margin: 0.35rem 0; }
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+    }
+    nav.toc h2 { margin-top: 0; font-size: 1.1rem; border-bottom: none; padding-bottom: 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.9em;
+      background-color: var(--code-bg);
+      padding: 0.15em 0.35em;
+      border-radius: 4px;
+    }
+    pre {
+      background-color: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      overflow-x: auto;
+      line-height: 1.45;
+      margin: 1rem 0;
+    }
+    pre code { background: none; padding: 0; font-size: 0.88rem; }
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.75rem 1rem;
+      background-color: var(--note-bg);
+      border-left: 4px solid var(--note-border);
+      border-radius: 0 6px 6px 0;
+    }
+    blockquote p { margin: 0; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+    @media (max-width: 600px) {
+      body { padding: 1rem 0.85rem; }
+      h1 { font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>C# Programming — Complete Notes (Basic to Advanced)</h1>
+    <p class="meta">Last updated: 2026-12-28</p>
+
+    <nav class="toc" aria-label="Table of Contents">
+      <h2>Table of Contents</h2>
+      <ul>
+        <li><a href="#1-language-fundamentals-syntax">1. Language Fundamentals &amp; Syntax</a></li>
+        <li><a href="#2-core-object-oriented-programming-oop">2. Core Object-Oriented Programming (OOP)</a></li>
+        <li><a href="#3-relationships-polymorphism">3. Relationships &amp; Polymorphism</a></li>
+        <li><a href="#4-quality-reliability-tooling">4. Quality, Reliability &amp; Tooling</a></li>
+        <li><a href="#5-generic-programming-collections">5. Generic Programming &amp; Collections</a></li>
+        <li><a href="#6-modern-c-functional-features">6. Modern C# &amp; Functional Features</a></li>
+        <li><a href="#7-system-concurrency-architecture">7. System, Concurrency &amp; Architecture</a></li>
+        <li><a href="#8-solid-principles-with-examples">8. SOLID Principles (with Examples)</a></li>
+      </ul>
+    </nav>
+
+<hr>
+<h2 id="1-language-fundamentals-syntax">1. Language Fundamentals &amp; Syntax</h2>
+<h3>1.1 Program Structure, Nullable Types, Control Flow &amp; Arrays</h3>
+<ul>
+<li><strong>Program Structure</strong>: Organized into <code>namespace</code> → <code>class</code> → <code>Main()</code> entry point.</li>
+<li><strong>Nullable Types</strong>: Value types cannot be <code>null</code> by default; add <code>?</code> (e.g., <code>int? age = null;</code>) to allow <code>null</code>.</li>
+</ul>
+<h3>1.2 Value Types, Reference Types, Type Conversion &amp; Boxing</h3>
+<ul>
+<li><strong>Value Types</strong> (<code>int</code>, <code>double</code>, <code>bool</code>, <code>struct</code>): Stored on the stack; copying creates an independent copy.</li>
+<li><strong>Reference Types</strong> (<code>class</code>, <code>string</code>, <code>array</code>): Stored on the heap; copying copies the reference.</li>
+</ul>
+<p><strong>Common C Data-Type Ranges:</strong></p>
+<p>| Data type | Typical size | Typical range |</p>
+<p>| :--- | :--- | :--- |</p>
+<p>| <code>signed char</code> | 1 byte | −128 to 127 |</p>
+<p>| <code>unsigned char</code> | 1 byte | 0 to 255 |</p>
+<p>| <code>short</code> | 2 bytes | −32,768 to 32,767 |</p>
+<p>| <code>unsigned short</code> | 2 bytes | 0 to 65,535 |</p>
+<p>| <code>int</code> | 4 bytes | −2,147,483,648 to 2,147,483,647 |</p>
+<p>| <code>unsigned int</code> | 4 bytes | 0 to 4,294,967,295 |</p>
+<p>| <code>long</code> | 4 or 8 bytes | Implementation-dependent |</p>
+<p>| <code>unsigned long</code> | 4 or 8 bytes | Implementation-dependent |</p>
+<p>| <code>long long</code> | 8 bytes | −9,223,372,036,854,775,808 to 9,223,372,036,854,775,807 |</p>
+<p>| <code>unsigned long long</code> | 8 bytes | 0 to 18,446,744,073,709,551,615 |</p>
+<p>| <code>float</code> | 4 bytes | Approximately ±3.4 × 10³⁸ |</p>
+<p>| <code>double</code> | 8 bytes | Approximately ±1.7 × 10³⁰⁸ |</p>
+<p>| <code>long double</code> | 8, 12, or 16 bytes | Compiler/platform-dependent |</p>
+<p>| <code>_Bool</code> / <code>bool</code> | Implementation-dependent | 0 or 1 |</p>
+<hr>
+<h2 id="2-core-object-oriented-programming-oop">2. Core Object-Oriented Programming (OOP)</h2>
+<h3>2.1 Classes &amp; Objects</h3>
+<p>A <strong>class</strong> is a blueprint; an <strong>object</strong> is a concrete instance created with <code>new</code>.</p>
+<pre><code class="language-csharp">
+public class Car
+{
+    public string Brand { get; set; }
+    public void Drive() =&gt; Console.WriteLine($&quot;{Brand} is driving.&quot;);
+}
+
+Car myCar = new Car { Brand = &quot;Toyota&quot; };
+myCar.Drive(); // Output: Toyota is driving.
+</code></pre>
+<p><strong>4 Pillars of OOP:</strong></p>
+<ul>
+<li><strong>Encapsulation</strong></li>
+<p>   - <strong>Detail</strong>: Bundles data (fields) and behavior (methods) into a single unit and restricts direct external access using <code>private</code> fields + <code>public</code> properties.</p>
+<p>   - <strong>Real-Time Example</strong>: A <code>BankAccount</code> hides <code>_balance</code> so nobody can set it to <code>-5000</code> directly; deposits/withdrawals go through validated methods.</p>
+<p>   ```csharp</p>
+<p>   public class Account</p>
+<p>   {</p>
+<p>       private decimal _balance;</p>
+<p>       public void Deposit(decimal amt) { if (amt &gt; 0) _balance += amt; }</p>
+<p>   }</p>
+<p>   ```</p>
+</ul>
+<ul>
+<li><strong>Abstraction</strong></li>
+<p>   - <strong>Detail</strong>: Hides complex internal implementation details and exposes only the essential operations to the caller.</p>
+<p>   - <strong>Real-Time Example</strong>: When you press the brake pedal in a car (<code>car.Stop()</code>), you don&#x27;t manage hydraulic pressure—you just call <code>Stop()</code>.</p>
+<p>   ```csharp</p>
+<p>   public interface IPaymentGateway { void Pay(decimal amount); }</p>
+<p>   // Caller only calls Pay(100), without knowing Stripe/UPI internals</p>
+<p>   ```</p>
+</ul>
+<ul>
+<li><strong>Inheritance</strong></li>
+<p>   - <strong>Detail</strong>: Allows a child class to reuse and extend fields/methods from a parent class (<code>is-a</code> relationship).</p>
+<p>   - <strong>Real-Time Example</strong>: <code>SavingsAccount</code> and <code>CurrentAccount</code> inherit common <code>AccountNumber</code> and <code>Balance</code> logic from <code>BankAccount</code>.</p>
+<p>   ```csharp</p>
+<p>   public class Employee { public string Name { get; set; } }</p>
+<p>   public class Manager : Employee { public int TeamSize { get; set; } }</p>
+<p>   ```</p>
+</ul>
+<ul>
+<li><strong>Polymorphism</strong></li>
+<p>   - <strong>Detail</strong>: One interface or method name can take multiple forms—either at compile time (overloading) or runtime (overriding).</p>
+<p>   - <strong>Real-Time Example</strong>: Calling <code>notification.Send()</code> sends an Email for <code>EmailNotification</code> or an SMS for <code>SmsNotification</code>.</p>
+<p>   ```csharp</p>
+<p>   public class Notification { public virtual void Send() =&gt; Console.WriteLine(&quot;Sending...&quot;); }</p>
+<p>   public class EmailNotification : Notification { public override void Send() =&gt; Console.WriteLine(&quot;Email sent!&quot;); }</p>
+<p>   ```</p>
+</ul>
+<h3>2.2 Constructors (Overloading &amp; Chaining <code>: this</code>)</h3>
+<pre><code class="language-csharp">
+public class Product
+{
+    public string Name { get; }
+    public decimal Price { get; }
+
+    public Product(string name) : this(name, 0m) { } // Constructor chaining
+    public Product(string name, decimal price)
+    {
+        Name = name;
+        Price = price;
+    }
+}
+</code></pre>
+<h3>2.3 Access Specifiers (<code>public</code>, <code>private</code>, <code>protected</code>)</h3>
+<ul>
+<li><code>public</code>: Accessible from anywhere.</li>
+<li><code>private</code>: Accessible <strong>only</strong> inside the declaring class (default for class members).</li>
+<li><code>protected</code>: Accessible inside the declaring class and its derived classes.</li>
+</ul>
+<pre><code class="language-csharp">
+public class User
+{
+    private string _password = &quot;secret&quot;; // Hidden
+    public string Username { get; set; } // Accessible anywhere
+
+    public bool CheckPassword(string input) =&gt; input == _password;
+}
+</code></pre>
+<h3>2.4 Encapsulation (Properties &amp; Indexers)</h3>
+<p>Protect internal state with <code>private</code> fields and expose validated access via <strong>Properties</strong> and <strong>Indexers</strong>.</p>
+<pre><code class="language-csharp">
+public class BankAccount
+{
+    private decimal _balance;
+
+    public decimal Balance
+    {
+        get =&gt; _balance;
+        private set
+        {
+            if (value &gt;= 0) _balance = value;
+        }
+    }
+
+    public void Deposit(decimal amount)
+    {
+        if (amount &gt; 0) Balance += amount;
+    }
+}
+
+// Indexer: allows indexing an object like an array
+public class WeekSchedule
+{
+    private string[] _days = new string[7];
+    public string this[int index]
+    {
+        get =&gt; _days[index];
+        set =&gt; _days[index] = value;
+    }
+}
+</code></pre>
+<h3>2.5 Static Members (Variables, Methods &amp; Constructors)</h3>
+<p><code>static</code> members belong to the <strong>class itself</strong>, shared across all instances. A <code>static</code> constructor runs <strong>once</strong> before the class is first used.</p>
+<pre><code class="language-csharp">
+public class Counter
+{
+    public static int TotalCount { get; private set; }
+
+    static Counter() // Static constructor (runs once)
+    {
+        TotalCount = 100;
+    }
+
+    public Counter() =&gt; TotalCount++;
+    public static void PrintTotal() =&gt; Console.WriteLine(TotalCount);
+}
+
+new Counter();
+new Counter();
+Counter.PrintTotal(); // Output: 102
+</code></pre>
+<h3>2.6 Parameter Types (<code>value</code>, <code>ref</code>, <code>out</code>, <code>params</code>, optional)</h3>
+<pre><code class="language-csharp">
+void DemoParams(int val, ref int r, out int o, params int[] nums)
+{
+    val = 99;        // Does NOT affect caller
+    r += 10;         // Modifies caller&#x27;s variable (must be initialized first)
+    o = 42;          // Must be assigned before returning
+    Console.WriteLine($&quot;Sum of params: {nums.Sum()}&quot;);
+}
+
+int x = 1, y = 5, z;
+DemoParams(x, ref y, out z, 1, 2, 3);
+// x = 1, y = 15, z = 42, Sum = 6
+</code></pre>
+<hr>
+<h2 id="3-relationships-polymorphism">3. Relationships &amp; Polymorphism</h2>
+<h3>3.1 Object Relationships &amp; Inheritance (<code>is-a</code>, <code>: base</code>, <code>sealed</code>)</h3>
+<ul>
+<li><strong>Association (&quot;uses-a&quot;)</strong>: Independent objects interact (e.g., <code>Teacher</code> teaches <code>Student</code>).</li>
+<li><strong>Aggregation (&quot;has-a&quot;, weak)</strong>: <code>Department</code> has <code>Professor</code>s; professors exist even if the department closes.</li>
+<li><strong>Composition (&quot;part-of&quot;, strong)</strong>: <code>House</code> creates and owns <code>Room</code>s; if <code>House</code> is destroyed, <code>Room</code>s are too.</li>
+<li><strong>Inheritance (&quot;is-a&quot;)</strong>: <code>Dog</code> is an <code>Animal</code>.</li>
+</ul>
+<pre><code class="language-csharp">
+// Composition
+public class Room { public string Name { get; set; } }
+public class House
+{
+    private readonly List&lt;Room&gt; _rooms = new() { new Room { Name = &quot;Kitchen&quot; } };
+}
+
+// Inheritance, protected, and : base(...) constructor chaining
+public class Animal
+{
+    protected string Species { get; }
+    public Animal(string species) =&gt; Species = species;
+    public void Eat() =&gt; Console.WriteLine($&quot;{Species} is eating...&quot;);
+}
+
+public class Dog : Animal
+{
+    public Dog() : base(&quot;Canine&quot;) { } // Calls parent constructor
+    public void Bark() =&gt; Console.WriteLine($&quot;{Species} says Woof!&quot;);
+}
+
+// Sealed Class: prevents further inheritance
+public sealed class FinalConfig
+{
+    public string Env =&gt; &quot;Production&quot;;
+}
+</code></pre>
+<h3>3.2 Static Polymorphism (Compile-Time / Method Overloading)</h3>
+<p>Same method name, <strong>different parameter list</strong> (count, types, or order).</p>
+<pre><code class="language-csharp">
+public class Calculator
+{
+    public int Add(int a, int b) =&gt; a + b;
+    public double Add(double a, double b) =&gt; a + b;
+    public int Add(int a, int b, int c) =&gt; a + b + c;
+}
+</code></pre>
+<h3>3.3 Dynamic Polymorphism (Runtime / Method Overriding)</h3>
+<p>Base class marks a method <code>virtual</code>; derived class uses <code>override</code>. Resolved at <strong>runtime</strong> based on the actual object.</p>
+<pre><code class="language-csharp">
+public class AnimalBase
+{
+    public virtual void Speak() =&gt; Console.WriteLine(&quot;Some sound&quot;);
+}
+
+public class Cat : AnimalBase
+{
+    public override void Speak() =&gt; Console.WriteLine(&quot;Meow!&quot;);
+}
+
+AnimalBase pet = new Cat();
+pet.Speak(); // Output: Meow! (runtime type is Cat)
+</code></pre>
+<h3>3.4 Abstract Classes &amp; Methods</h3>
+<p>An <code>abstract class</code> cannot be instantiated. It can mix <code>abstract</code> methods (no body) and concrete methods.</p>
+<pre><code class="language-csharp">
+public abstract class Shape
+{
+    public abstract double Area(); // Must be overridden
+    public void PrintInfo() =&gt; Console.WriteLine($&quot;Area = {Area()}&quot;);
+}
+
+public class Circle : Shape
+{
+    public double Radius { get; set; }
+    public override double Area() =&gt; Math.PI * Radius * Radius;
+}
+</code></pre>
+<h3>3.5 Interfaces (Multiple &amp; Explicit Implementation)</h3>
+<p>A pure contract defining <em>what</em> a class must do. A class can implement <strong>multiple interfaces</strong>.</p>
+<pre><code class="language-csharp">
+public interface IPrinter { void Print(string doc); }
+public interface IScanner { void Scan(); }
+
+public class AllInOne : IPrinter, IScanner
+{
+    public void Print(string doc) =&gt; Console.WriteLine($&quot;Printing: {doc}&quot;);
+    public void Scan() =&gt; Console.WriteLine(&quot;Scanning...&quot;);
+}
+
+// Explicit Interface Implementation (resolves name conflicts)
+public interface IA { void Run(); }
+public interface IB { void Run(); }
+public class Runner : IA, IB
+{
+    void IA.Run() =&gt; Console.WriteLine(&quot;IA.Run&quot;);
+    void IB.Run() =&gt; Console.WriteLine(&quot;IB.Run&quot;);
+}
+</code></pre>
+<hr>
+<h2 id="4-quality-reliability-tooling">4. Quality, Reliability &amp; Tooling</h2>
+<h3>4.1 Debugging</h3>
+<ul>
+<li><strong>Breakpoint (<code>F9</code>)</strong>: Pauses execution at a line so you can inspect state.</li>
+<li><strong>Step Over (<code>F10</code>)</strong>: Runs the current line without entering method calls.</li>
+<li><strong>Step Into (<code>F11</code>)</strong>: Enters inside the called method.</li>
+<li><strong>Step Out (<code>Shift + F11</code>)</strong>: Finishes the current method and returns to the caller.</li>
+<li><strong>Watch / Locals</strong>: Inspect variable values live while paused.</li>
+</ul>
+<h3>4.2 Exception Handling</h3>
+<pre><code class="language-csharp">
+try
+{
+    int[] nums = { 1, 2 };
+    Console.WriteLine(nums[5]);
+}
+catch (IndexOutOfRangeException ex)
+{
+    Console.WriteLine($&quot;Invalid index: {ex.Message}&quot;);
+}
+catch (Exception ex)
+{
+    Console.WriteLine($&quot;General error: {ex.Message}&quot;);
+    throw; // Preserves original stack trace
+}
+finally
+{
+    Console.WriteLine(&quot;Cleanup always runs.&quot;);
+}
+
+// Custom (User-Defined) Exception
+public class InsufficientFundsException : Exception
+{
+    public InsufficientFundsException(string msg) : base(msg) { }
+}
+</code></pre>
+<h3>4.3 Unit Testing (AAA Pattern)</h3>
+<p>Automated tests verify individual methods using <strong>Arrange, Act, Assert</strong>.</p>
+<pre><code class="language-csharp">
+[Fact]
+public void Add_TwoNumbers_ReturnsSum()
+{
+    // Arrange
+    var calc = new Calculator();
+
+    // Act
+    int result = calc.Add(2, 3);
+
+    // Assert
+    Assert.Equal(5, result);
+}
+</code></pre>
+<h3>4.4 Static Code Analysis</h3>
+<p>Analyzing source code <strong>without running it</strong> using tools like <strong>Roslyn Analyzers</strong>, <strong>SonarLint</strong>, or <strong>StyleCop</strong> to catch bugs, unused variables, null risks, and style violations at build time.</p>
+<hr>
+<h2 id="5-generic-programming-collections">5. Generic Programming &amp; Collections</h2>
+<h3>5.1 Generics</h3>
+<p>Type-safe, reusable code without boxing/unboxing.</p>
+<pre><code class="language-csharp">
+public class Repository&lt;T&gt; where T : class
+{
+    private readonly List&lt;T&gt; _items = new();
+    public void Add(T item) =&gt; _items.Add(item);
+    public T Get(int index) =&gt; _items[index];
+
+    // Generic Method
+    public void PrintType&lt;TItem&gt;(TItem item) =&gt; Console.WriteLine(typeof(TItem).Name);
+}
+
+var userRepo = new Repository&lt;User&gt;();
+userRepo.Add(new User { Username = &quot;Alice&quot; });
+</code></pre>
+<h3>5.2 Collections (<code>System.Collections.Generic</code>)</h3>
+<pre><code class="language-csharp">
+var list = new List&lt;string&gt; { &quot;A&quot;, &quot;B&quot; };
+var dict = new Dictionary&lt;int, string&gt; { [1] = &quot;One&quot;, [2] = &quot;Two&quot; };
+var set = new HashSet&lt;int&gt; { 1, 2, 2, 3 }; // { 1, 2, 3 } (unique)
+var queue = new Queue&lt;string&gt;(); queue.Enqueue(&quot;First&quot;); // FIFO
+var stack = new Stack&lt;string&gt;(); stack.Push(&quot;Top&quot;);      // LIFO
+var sorted = new SortedList&lt;int, string&gt; { [2] = &quot;B&quot;, [1] = &quot;A&quot; }; // Sorted by key
+</code></pre>
+<hr>
+<h2 id="6-modern-c-functional-features">6. Modern C# &amp; Functional Features</h2>
+<h3>6.1 Language Enhancements</h3>
+<pre><code class="language-csharp">
+var count = 10; // Implicit typing (int, compile-time)
+dynamic dyn = &quot;Hello&quot;; dyn = 123; // Dynamic typing (resolved at runtime)
+var anon = new { Name = &quot;Alex&quot;, Role = &quot;Dev&quot; }; // Anonymous type
+var numsList = new List&lt;int&gt; { 1, 2, 3 }; // Collection initializer
+int? score = null;
+int finalScore = score ?? 0; // Null-coalescing: 0
+
+// Pattern matching switch expression
+string grade = finalScore switch
+{
+    &gt;= 90 =&gt; &quot;A&quot;,
+    &gt;= 75 =&gt; &quot;B&quot;,
+    _ =&gt; &quot;C&quot;
+};
+
+// Record (immutable with value equality)
+public record Person(string Name, int Age);
+</code></pre>
+<h3>6.2 Delegates &amp; Events</h3>
+<p>A <strong>delegate</strong> is a type-safe reference to a method.</p>
+<pre><code class="language-csharp">
+public delegate void Notify(string message);
+
+void SendEmail(string msg) =&gt; Console.WriteLine($&quot;Email: {msg}&quot;);
+void SendSms(string msg) =&gt; Console.WriteLine($&quot;SMS: {msg}&quot;);
+
+Notify notifier = SendEmail;
+notifier += SendSms; // Multicast
+notifier(&quot;Server is up!&quot;);
+</code></pre>
+<h3>6.3 Delegate Enhancements (Lambdas, <code>Action</code>, <code>Func</code>, <code>Predicate</code>)</h3>
+<pre><code class="language-csharp">
+// Action: takes input, returns void
+Action&lt;string&gt; log = msg =&gt; Console.WriteLine(msg);
+
+// Func: last type parameter is return type
+Func&lt;int, int, int&gt; multiply = (a, b) =&gt; a * b;
+
+// Predicate: returns bool
+Predicate&lt;int&gt; isEven = n =&gt; n % 2 == 0;
+
+log($&quot;3 * 4 = {multiply(3, 4)}, Is 4 even? {isEven(4)}&quot;);
+</code></pre>
+<h3>6.4 Extension Methods</h3>
+<p>Add methods to existing types using a <code>static class</code>, <code>static method</code>, and <code>this</code> on the first parameter.</p>
+<pre><code class="language-csharp">
+public static class StringExtensions
+{
+    public static bool IsShort(this string text) =&gt; text.Length &lt; 5;
+}
+
+bool result = &quot;Hi&quot;.IsShort(); // true
+</code></pre>
+<h3>6.5 LINQ (Language Integrated Query)</h3>
+<pre><code class="language-csharp">
+var numbers = new List&lt;int&gt; { 1, 2, 3, 4, 5, 6 };
+
+var evenSquares = numbers
+    .Where(n =&gt; n % 2 == 0)
+    .OrderByDescending(n =&gt; n)
+    .Select(n =&gt; n * n)
+    .ToList(); // Immediate execution (.ToList() materializes [36, 16, 4])
+
+// Query Syntax (Deferred execution: runs only when iterated)
+var query = from n in numbers where n &gt; 3 select n;
+</code></pre>
+<hr>
+<h2 id="7-system-concurrency-architecture">7. System, Concurrency &amp; Architecture</h2>
+<h3>7.1 File Handling (<code>System.IO</code>)</h3>
+<pre><code class="language-csharp">
+string path = Path.Combine(&quot;logs&quot;, &quot;app.txt&quot;);
+File.WriteAllText(path, &quot;Hello C#&quot;);
+string content = File.ReadAllText(path);
+
+// Streaming large files safely
+using var reader = new StreamReader(path);
+string? line;
+while ((line = reader.ReadLine()) != null)
+    Console.WriteLine(line);
+</code></pre>
+<h3>7.2 Asynchronous Programming (<code>async</code> / <code>await</code>)</h3>
+<pre><code class="language-csharp">
+public async Task&lt;string&gt; FetchDataAsync()
+{
+    await Task.Delay(1000); // Non-blocking wait
+    return &quot;Data loaded!&quot;;
+}
+
+// Calling it
+string data = await FetchDataAsync();
+</code></pre>
+<h3>7.3 Memory Management (GC, <code>IDisposable</code>, <code>using</code>)</h3>
+<ul>
+<li><strong>Garbage Collector (GC)</strong> automatically frees unreferenced managed objects (Gen 0, Gen 1, Gen 2).</li>
+<li><strong><code>IDisposable</code> + <code>using</code></strong> deterministically releases <strong>unmanaged resources</strong> (files, DB connections, sockets).</li>
+</ul>
+<pre><code class="language-csharp">
+public class ResourceHolder : IDisposable
+{
+    public void Dispose()
+    {
+        Console.WriteLine(&quot;Unmanaged resources released.&quot;);
+    }
+}
+
+using (var res = new ResourceHolder())
+{
+    // Use resource
+} // Dispose() is automatically called here
+</code></pre>
+<hr>
+<h2 id="8-solid-principles-with-examples">8. SOLID Principles (with Examples)</h2>
+<h3>8.1 S — Single Responsibility Principle (SRP)</h3>
+<ul>
+<li><strong>Detail</strong>: A class should have <strong>only one job</strong> and one reason to change. Mixing business logic, database saving, and printing in one class makes it fragile.</li>
+<li><strong>Real-Time Example</strong>: In an e-commerce app, <code>InvoiceCalculator</code> computes totals/taxes, while <code>InvoicePrinter</code> handles formatting/printing—changing the receipt layout won&#x27;t risk breaking tax math.</li>
+</ul>
+<pre><code class="language-csharp">
+public class InvoiceCalculator
+{
+    public decimal CalculateTotal(decimal price, decimal tax) =&gt; price + tax;
+}
+
+public class InvoicePrinter
+{
+    public void Print(decimal total) =&gt; Console.WriteLine($&quot;Total: {total}&quot;);
+}
+</code></pre>
+<h3>8.2 O — Open/Closed Principle (OCP)</h3>
+<ul>
+<li><strong>Detail</strong>: Classes should be <strong>open for extension, closed for modification</strong>. Add new behavior by creating new classes/implementations rather than editing existing <code>if/else</code> chains.</li>
+<li><strong>Real-Time Example</strong>: In a checkout system, adding a new <code>FestivalDiscount</code> or <code>VipDiscount</code> implements <code>IDiscount</code> without modifying the core <code>Checkout</code> class.</li>
+</ul>
+<pre><code class="language-csharp">
+public interface IDiscount { decimal Apply(decimal amount); }
+
+public class SeasonalDiscount : IDiscount
+{
+    public decimal Apply(decimal amount) =&gt; amount * 0.90m;
+}
+
+public class VipDiscount : IDiscount
+{
+    public decimal Apply(decimal amount) =&gt; amount * 0.80m;
+}
+</code></pre>
+<h3>8.3 L — Liskov Substitution Principle (LSP)</h3>
+<ul>
+<li><strong>Detail</strong>: A derived (child) class must be <strong>safely substitutable for its base (parent) class</strong> without throwing unexpected errors or breaking the caller&#x27;s assumptions.</li>
+<li><strong>Real-Time Example</strong>: In a payment/delivery app, any <code>Bird</code> subclass (<code>Sparrow</code>, <code>Penguin</code>) can be passed to <code>Move()</code> without crashing—avoiding a <code>Fly()</code> method on <code>Bird</code> that <code>Penguin</code> would have to throw <code>NotSupportedException</code> on.</li>
+</ul>
+<pre><code class="language-csharp">
+public abstract class Bird
+{
+    public abstract void Move();
+}
+
+public class Sparrow : Bird
+{
+    public override void Move() =&gt; Console.WriteLine(&quot;Flying&quot;);
+}
+
+public class Penguin : Bird
+{
+    public override void Move() =&gt; Console.WriteLine(&quot;Swimming&quot;);
+}
+</code></pre>
+<h3>8.4 I — Interface Segregation Principle (ISP)</h3>
+<ul>
+<li><strong>Detail</strong>: Clients should not be forced to implement methods they don&#x27;t use. Split large &quot;fat&quot; interfaces into <strong>small, focused interfaces</strong>.</li>
+<li><strong>Real-Time Example</strong>: In a factory system, <code>HumanWorker</code> implements both <code>IWorkable</code> and <code>IEatable</code>, whereas <code>RobotWorker</code> only implements <code>IWorkable</code>—it isn&#x27;t forced to implement <code>Eat()</code>.</li>
+</ul>
+<pre><code class="language-csharp">
+public interface IWorkable { void Work(); }
+public interface IEatable { void Eat(); }
+
+public class HumanWorker : IWorkable, IEatable
+{
+    public void Work() =&gt; Console.WriteLine(&quot;Working&quot;);
+    public void Eat() =&gt; Console.WriteLine(&quot;Eating&quot;);
+}
+
+public class RobotWorker : IWorkable
+{
+    public void Work() =&gt; Console.WriteLine(&quot;Working&quot;);
+}
+</code></pre>
+<h3>8.5 D — Dependency Inversion Principle (DIP)</h3>
+<ul>
+<li><strong>Detail</strong>: High-level business logic should depend on <strong>abstractions (interfaces)</strong>, not concrete low-level classes. This makes swapping implementations and unit testing easy.</li>
+<li><strong>Real-Time Example</strong>: <code>OrderService</code> depends on <code>ILogger</code> instead of <code>ConsoleLogger</code> or <code>FileLogger</code>—you can switch from console logging to cloud logging without touching <code>OrderService</code>.</li>
+</ul>
+<pre><code class="language-csharp">
+public interface ILogger { void Log(string msg); }
+public class ConsoleLogger : ILogger { public void Log(string msg) =&gt; Console.WriteLine(msg); }
+
+public class OrderService
+{
+    private readonly ILogger _logger;
+    public OrderService(ILogger logger) =&gt; _logger = logger; // Injected abstraction
+    public void PlaceOrder() =&gt; _logger.Log(&quot;Order placed.&quot;);
+}
+</code></pre>
+  </main>
+</body>
+</html>
